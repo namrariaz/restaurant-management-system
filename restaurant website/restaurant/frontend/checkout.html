@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <title>Checkout - Tasty</title>
+</head>
+<body>
+    <!--========== HEADER ==========-->
+    <header class="l-header" id="header">
+        <nav class="nav bd-container">
+            <a href="index.html" class="nav__logo">Tasty</a>
+            <div class="checkout-steps">
+                <div class="step active">
+                    <span class="step-number">1</span>
+                    <span class="step-text">Cart</span>
+                </div>
+                <div class="step active">
+                    <span class="step-number">2</span>
+                    <span class="step-text">Details</span>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-text">Complete</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="l-main checkout-main">
+        <section class="checkout section bd-container">
+            <h1 class="section-title">Checkout</h1>
+            
+            <div class="checkout-container bd-grid">
+                <div class="checkout-form">
+                    <!-- Add novalidate to handle validation manually -->
+                    <form id="checkout-form" novalidate>
+                        <!-- Delivery Type -->
+                        <div class="checkout-section">
+                            <h3><i class='bx bx-package'></i> Order Type</h3>
+                            <div class="order-type">
+                                <label class="order-type-option">
+                                    <input type="radio" name="orderType" value="delivery" checked>
+                                    <div class="option-content">
+                                        <i class='bx bx-cycling'></i>
+                                        <span>Delivery</span>
+                                        <small>30-45 min</small>
+                                    </div>
+                                </label>
+                                <label class="order-type-option">
+                                    <input type="radio" name="orderType" value="pickup">
+                                    <div class="option-content">
+                                        <i class='bx bx-store'></i>
+                                        <span>Pickup</span>
+                                        <small>15-20 min</small>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Delivery Information -->
+                        <div class="checkout-section" id="delivery-section">
+                            <h3><i class='bx bx-map'></i> Delivery Information</h3>
+                            
+                            <!-- Saved Addresses -->
+                            <div class="saved-addresses" id="saved-addresses">
+                                <!-- Saved addresses will be loaded here -->
+                            </div>
+                            
+                            <button type="button" class="button button--outline" id="add-new-address">
+                                <i class='bx bx-plus'></i> Add New Address
+                            </button>
+                            
+                            <div id="new-address-form" style="display: none;">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Full Name</label>
+                                        <!-- Remove required attribute, will be added dynamically -->
+                                        <input type="text" name="fullname" data-delivery-required="true">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Phone Number</label>
+                                        <input type="tel" name="phone" placeholder="+92 300 1234567" data-delivery-required="true">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Address Type</label>
+                                    <select name="addressType">
+                                        <option value="home">Home</option>
+                                        <option value="work">Work</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Street Address</label>
+                                    <input type="text" name="address" placeholder="House #, Street name" data-delivery-required="true">
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>City</label>
+                                        <input type="text" name="city" value="Rawalpindi" data-delivery-required="true">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Area</label>
+                                        <input type="text" name="area" placeholder="Commercial Market" data-delivery-required="true">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Delivery Instructions (Optional)</label>
+                                    <textarea name="instructions" rows="3" placeholder="Any special instructions for delivery"></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="save-address">
+                                        <input type="checkbox" name="saveAddress" checked>
+                                        Save this address for future orders
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pickup Information -->
+                        <div class="checkout-section" id="pickup-section" style="display: none;">
+                            <h3><i class='bx bx-store-alt'></i> Pickup Information</h3>
+                            <div class="pickup-location">
+                                <h4>Tasty Restaurant</h4>
+                                <p>Commercial Market #999, Rawalpindi</p>
+                                <p>Phone: +92 300 1234567</p>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Pickup Time</label>
+                                    <select name="pickupTime">
+                                        <option value="asap">As soon as possible</option>
+                                        <option value="30">In 30 minutes</option>
+                                        <option value="60">In 1 hour</option>
+                                        <option value="90">In 1.5 hours</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Contact Number</label>
+                                    <input type="tel" name="pickupPhone" placeholder="+92 300 1234567" data-pickup-required="true">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Payment Method -->
+                        <div class="checkout-section">
+                            <h3><i class='bx bx-credit-card'></i> Payment Method</h3>
+                            
+                            <div class="payment-methods">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="card" checked>
+                                    <div class="option-content">
+                                        <i class='bx bx-credit-card'></i>
+                                        <span>Credit/Debit Card</span>
+                                    </div>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="cash">
+                                    <div class="option-content">
+                                        <i class='bx bx-money'></i>
+                                        <span>Cash on Delivery</span>
+                                    </div>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="wallet">
+                                    <div class="option-content">
+                                        <i class='bx bx-wallet'></i>
+                                        <span>Digital Wallet</span>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div id="card-details" class="card-details">
+                                <div class="saved-cards" id="saved-cards">
+                                    <!-- Saved cards will be loaded here -->
+                                </div>
+                                
+                                <button type="button" class="button button--outline" id="add-new-card">
+                                    <i class='bx bx-plus'></i> Add New Card
+                                </button>
+                                
+                                <div id="new-card-form" style="display: none;">
+                                    <div class="form-group">
+                                        <label>Card Number</label>
+                                        <input type="text" name="cardnumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>Cardholder Name</label>
+                                        <input type="text" name="cardholder" placeholder="John Doe">
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Expiry Date</label>
+                                            <input type="text" name="expiry" placeholder="MM/YY" maxlength="5">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>CVV</label>
+                                            <input type="text" name="cvv" placeholder="123" maxlength="3">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="save-card">
+                                            <input type="checkbox" name="saveCard">
+                                            Save this card for future payments
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Special Instructions -->
+                        <div class="checkout-section">
+                            <h3><i class='bx bx-note'></i> Special Instructions</h3>
+                            <div class="form-group">
+                                <textarea name="specialInstructions" rows="3" placeholder="Any special requests or dietary restrictions?"></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="checkout-summary">
+                    <h3>Order Summary</h3>
+                    <div class="order-items" id="order-items">
+                        <!-- Order items will be displayed here -->
+                    </div>
+                    
+                    <div class="summary-details">
+                        <div class="summary-item">
+                            <span>Subtotal</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Delivery Fee</span>
+                            <span id="delivery-fee">$5.00</span>
+                        </div>
+                        <div class="summary-item" id="discount-row" style="display: none;">
+                            <span>Discount</span>
+                            <span id="discount">-$0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Tax (8%)</span>
+                            <span id="tax">$0.00</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total</span>
+                            <span id="total">$0.00</span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" form="checkout-form" class="button button--full" id="place-order-btn">
+                        <span class="button-text">Place Order</span>
+                        <div class="button-loader"></div>
+                    </button>
+                    
+                    <div class="secure-payment">
+                        <i class='bx bx-lock'></i>
+                        <span>Your payment information is secure and encrypted</span>
+                    </div>
+                    
+                    <div class="order-terms">
+                        By placing this order, you agree to our 
+                        <a href="#">Terms of Service</a> and 
+                        <a href="#">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast-container"></div>
+
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/cart.js"></script>
+</body>
+</html>

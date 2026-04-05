@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Tasty - Best Restaurant Food Delivery Service">
+        
+        <!--========== BOX ICONS ==========-->
+        <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
+
+        <!--========== CSS ==========-->
+        <link rel="stylesheet" href="assets/css/styles.css">
+
+        <title>Tasty - Restaurant & Food Delivery</title>
+    </head>
+    <body>
+        <!--========== LOADER ==========-->
+        <div class="loader" id="loader">
+            <div class="loader__spinner"></div>
+        </div>
+
+        <!--========== SCROLL TOP ==========-->
+        <a href="#" class="scrolltop" id="scroll-top">
+            <i class='bx bx-chevron-up scrolltop__icon'></i>
+        </a>
+
+        <!--========== HEADER ==========-->
+        <header class="l-header" id="header">
+            <nav class="nav bd-container">
+                <a href="index.html" class="nav__logo">Tasty</a>
+
+                <div class="nav__menu" id="nav-menu">
+                    <ul class="nav__list">
+                        <li class="nav__item"><a href="#home" class="nav__link active-link">Home</a></li>
+                        <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
+                        <li class="nav__item"><a href="#services" class="nav__link">Services</a></li>
+                        <li class="nav__item"><a href="#menu" class="nav__link">Menu</a></li>
+                        <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
+                        
+                        <!-- Cart Icon -->
+                        <li class="nav__item">
+                            <a href="cart.html" class="nav__link nav__cart">
+                                <i class='bx bx-cart'></i>
+                                <span class="cart-count" id="cart-count">0</span>
+                            </a>
+                        </li>
+                        
+                        <!-- User Account -->
+                        <li class="nav__item nav__user" id="nav-user">
+                            <a href="login.html" class="nav__link" id="login-link">
+                                <i class='bx bx-user'></i> <span id="user-name">Login</span>
+                            </a>
+                            <div class="user-dropdown" id="user-dropdown">
+                                <a href="profile.html"><i class='bx bx-user-circle'></i> My Profile</a>
+                                <a href="orders.html"><i class='bx bx-receipt'></i> My Orders</a>
+                                <a href="#" id="logout-btn"><i class='bx bx-log-out'></i> Logout</a>
+                            </div>
+                        </li>
+
+                        <li><i class='bx bx-moon change-theme' id="theme-button"></i></li>
+                    </ul>
+                </div>
+
+                <div class="nav__toggle" id="nav-toggle">
+                    <i class='bx bx-menu'></i>
+                </div>
+            </nav>
+        </header>
+
+        <main class="l-main">
+            <!--========== HOME ==========-->
+            <section class="home" id="home">
+                <div class="home__container bd-container bd-grid">
+                    <div class="home__data">
+                        <h1 class="home__title">Tasty food</h1>
+                        <h2 class="home__subtitle">Try the best food of <br> the week.</h2>
+                        <a href="#menu" class="button">View Menu</a>
+                    </div>
+    
+                    <img src="assets/img/home.png" alt="Tasty Food" class="home__img">
+                </div>
+            </section>
+            
+            <!--========== ABOUT ==========-->
+            <section class="about section bd-container" id="about">
+                <div class="about__container bd-grid">
+                    <div class="about__data">
+                        <span class="section-subtitle about__initial">About us</span>
+                        <h2 class="section-title about__initial">We cook the best <br> tasty food</h2>
+                        <p class="about__description">We cook the best food in the entire city, with excellent customer service, the best meals and at the best price, visit us.</p>
+                        <a href="#menu" class="button">Explore Menu</a>
+                    </div>
+
+                    <img src="assets/img/about.jpg" alt="About Us" class="about__img">
+                </div>
+            </section>
+
+            <!--========== SERVICES ==========-->
+            <section class="services section bd-container" id="services">
+                <span class="section-subtitle">Offering</span>
+                <h2 class="section-title">Our amazing services</h2>
+
+                <div class="services__container bd-grid">
+                    <div class="services__content">
+                        <div class="services__img">
+                            <i class='bx bx-restaurant'></i>
+                        </div>
+                        <h3 class="services__title">Excellent food</h3>
+                        <p class="services__description">We offer our clients excellent quality services for many years, with the best and delicious food in the city.</p>
+                    </div>
+
+                    <div class="services__content">
+                        <div class="services__img">
+                            <i class='bx bx-time-five'></i>
+                        </div>
+                        <h3 class="services__title">Fast Delivery</h3>
+                        <p class="services__description">Get your food delivered hot and fresh within 30 minutes or it's free! Track your order in real-time.</p>
+                    </div>
+
+                    <div class="services__content">
+                        <div class="services__img">
+                            <i class='bx bx-map'></i>
+                        </div>
+                        <h3 class="services__title">Order Tracking</h3>
+                        <p class="services__description">Track your order in real-time from preparation to delivery at your doorstep with live updates.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!--========== MENU ==========-->
+            <section class="menu section bd-container" id="menu">
+                <span class="section-subtitle">Special</span>
+                <h2 class="section-title">Menu of the week</h2>
+
+                <!-- Search and Filter -->
+                <div class="menu__filters">
+                    <div class="menu__search">
+                        <i class='bx bx-search'></i>
+                        <input type="text" id="menu-search" placeholder="Search menu...">
+                    </div>
+                    
+                    <div class="menu__categories">
+                        <button class="category-btn active" data-category="all">All</button>
+                        <button class="category-btn" data-category="salad">Salads</button>
+                        <button class="category-btn" data-category="main">Main Course</button>
+                        <button class="category-btn" data-category="dessert">Desserts</button>
+                        <button class="category-btn" data-category="beverage">Beverages</button>
+                    </div>
+                </div>
+
+                <div class="menu__container bd-grid" id="menu-container">
+                    <!-- Menu items will be dynamically loaded here -->
+                </div>
+            </section>
+
+            <!--========== APP ==========-->
+            <section class="app section bd-container">
+                <div class="app__container bd-grid">
+                    <div class="app__data">
+                        <span class="section-subtitle app__initial">App</span>
+                        <h2 class="section-title app__initial">App is available</h2>
+                        <p class="app__description">Find our application and download it, you can make reservations, food orders, see your deliveries on the way and much more.</p>
+                        <div class="app__stores">
+                            <a href="#"><img src="assets/img/app1.png" alt="App Store" class="app__store"></a>
+                            <a href="#"><img src="assets/img/app2.png" alt="Google Play" class="app__store"></a>
+                        </div>
+                    </div>
+
+                    <img src="assets/img/movil-app.png" alt="Mobile App" class="app__img">
+                </div>
+            </section>
+
+            <!--========== CONTACT US ==========-->
+            <section class="contact section bd-container" id="contact">
+                <div class="contact__container bd-grid">
+                    <div class="contact__data">
+                        <span class="section-subtitle contact__initial">Let's talk</span>
+                        <h2 class="section-title contact__initial">Contact us</h2>
+                        <p class="contact__description">If you want to reserve a table in our restaurant, contact us and we will attend you quickly, with our 24/7 chat service.</p>
+                    </div>
+
+                    <div class="contact__button">
+                        <a href="#contact-form" class="button">Contact us now</a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <form class="contact__form bd-container" id="contact-form">
+                    <div class="contact__form-grid">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group form-group-full">
+                            <input type="text" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group form-group-full">
+                            <textarea placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="button">Send Message</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+
+        <!--========== FOOTER ==========-->
+        <footer class="footer section bd-container">
+            <div class="footer__container bd-grid">
+                <div class="footer__content">
+                    <a href="#" class="footer__logo">Tasty Food</a>
+                    <span class="footer__description">Restaurant</span>
+                    <div>
+                        <a href="#" class="footer__social"><i class='bx bxl-facebook'></i></a>
+                        <a href="#" class="footer__social"><i class='bx bxl-instagram'></i></a>
+                        <a href="#" class="footer__social"><i class='bx bxl-twitter'></i></a>
+                    </div>
+                </div>
+
+                <div class="footer__content">
+                    <h3 class="footer__title">Services</h3>
+                    <ul>
+                        <li><a href="#" class="footer__link">Delivery</a></li>
+                        <li><a href="#" class="footer__link">Pricing</a></li>
+                        <li><a href="#" class="footer__link">Fast food</a></li>
+                        <li><a href="#" class="footer__link">Reserve your table</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__content">
+                    <h3 class="footer__title">Information</h3>
+                    <ul>
+                        <li><a href="#" class="footer__link">Event</a></li>
+                        <li><a href="#" class="footer__link">Contact us</a></li>
+                        <li><a href="#" class="footer__link">Privacy policy</a></li>
+                        <li><a href="#" class="footer__link">Terms of services</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__content">
+                    <h3 class="footer__title">Address</h3>
+                    <ul>
+                        <li>Rawalpindi - Pakistan</li>
+                        <li>Commercial Market #999</li>
+                        <li>+92 300 1234567</li>
+                        <li>tastyfood@email.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="footer__copy">&#169; 2024 Tasty. All rights reserved</p>
+        </footer>
+
+        <!--========== TOAST CONTAINER ==========-->
+        <div id="toast-container"></div>
+
+        <!--========== SCROLL REVEAL ==========-->
+        <script src="https://unpkg.com/scrollreveal"></script>
+
+        <!--========== MAIN JS ==========-->
+        <script src="assets/js/api.js"></script>
+        <script src="assets/js/main.js"></script>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/cart.js"></script>
+    </body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <title>My Orders - Tasty</title>
+</head>
+<body>
+    <!--========== HEADER ==========-->
+    <header class="l-header" id="header">
+        <nav class="nav bd-container">
+            <a href="index.html" class="nav__logo">Tasty</a>
+            
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="index.html" class="nav__link">Home</a></li>
+                    <li class="nav__item"><a href="orders.html" class="nav__link active-link">Orders</a></li>
+                    <li class="nav__item">
+                        <a href="cart.html" class="nav__link nav__cart">
+                            <i class='bx bx-cart'></i>
+                            <span class="cart-count" id="cart-count">0</span>
+                        </a>
+                    </li>
+                    <li class="nav__item nav__user" id="nav-user">
+                        <a href="#" class="nav__link" id="login-link">
+                            <i class='bx bx-user'></i> <span id="user-name">Profile</span>
+                        </a>
+                        <div class="user-dropdown" id="user-dropdown">
+                            <a href="profile.html"><i class='bx bx-user-circle'></i> My Profile</a>
+                            <a href="orders.html" class="active"><i class='bx bx-receipt'></i> My Orders</a>
+                            <a href="#" id="logout-btn"><i class='bx bx-log-out'></i> Logout</a>
+                        </div>
+                    </li>
+                    <li><i class='bx bx-moon change-theme' id="theme-button"></i></li>
+                </ul>
+            </div>
+            
+            <div class="nav__toggle" id="nav-toggle">
+                <i class='bx bx-menu'></i>
+            </div>
+        </nav>
+    </header>
+
+    <main class="l-main orders-main">
+        <section class="orders section bd-container">
+            <div class="orders-container">
+                <h1 class="section-title">My Orders</h1>
+                
+                <!-- Order Filters -->
+                <div class="order-filters">
+                    <button class="filter-btn active" data-filter="all">All Orders</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                    <button class="filter-btn" data-filter="cancelled">Cancelled</button>
+                </div>
+
+                <!-- Orders List -->
+                <div class="orders-list" id="orders-list">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!--========== FOOTER ==========-->
+    <footer class="footer section bd-container">
+        <p class="footer__copy">&#169; 2024 Tasty. All rights reserved</p>
+    </footer>
+
+    <!-- Order Details Modal -->
+    <div class="modal" id="order-details-modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Order Details</h3>
+                <button class="modal-close" data-modal="order-details-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="order-details-content">
+                <!-- Order details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/cart.js"></script>
+</body>
+</html>

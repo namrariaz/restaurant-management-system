@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <title>Order Successful - Tasty</title>
+</head>
+<body>
+    <div class="order-success-container">
+        <div class="order-success-content">
+            <div class="success-animation">
+                <i class='bx bx-check-circle'></i>
+            </div>
+            
+            <h1>Order Placed Successfully!</h1>
+            <p>Thank you for your order. We're preparing your delicious food.</p>
+            
+            <div class="order-info">
+                <h3>Order #<span id="order-number">12345</span></h3>
+                <p>Estimated delivery time: <strong id="delivery-time">30-45 minutes</strong></p>
+            </div>
+            
+            <div class="order-tracking">
+                <div class="tracking-step active">
+                    <i class='bx bx-check'></i>
+                    <span>Order Confirmed</span>
+                </div>
+                <div class="tracking-step" id="preparing">
+                    <i class='bx bx-restaurant'></i>
+                    <span>Preparing</span>
+                </div>
+                <div class="tracking-step" id="on-way">
+                    <i class='bx bx-cycling'></i>
+                    <span>On the Way</span>
+                </div>
+                <div class="tracking-step" id="delivered">
+                    <i class='bx bx-home'></i>
+                    <span>Delivered</span>
+                </div>
+            </div>
+            
+            <div class="success-actions">
+                <a href="orders.html" class="button">Track Order</a>
+                <a href="index.html" class="button button--outline">Back to Home</a>
+            </div>
+            
+            <div class="contact-support">
+                <p>Need help? <a href="tel:+923001234567">Call us</a> or <a href="#contact">Chat with us</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/api.js"></script>
+    <script>
+        // Simulate order tracking progress
+        setTimeout(() => {
+            document.getElementById('preparing').classList.add('active');
+        }, 5000);
+        
+        setTimeout(() => {
+            document.getElementById('on-way').classList.add('active');
+        }, 15000);
+    </script>
+</body>
+</html>
